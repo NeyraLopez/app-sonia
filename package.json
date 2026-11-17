@@ -1,0 +1,15 @@
+{
+  "name": "appsonia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "App web para psicóloga: cursos con pago en línea y acceso por curso.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}
