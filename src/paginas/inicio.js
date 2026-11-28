@@ -6,10 +6,10 @@ const formatoMexico = new Intl.NumberFormat('es-MX', { style: 'currency', curren
 
 document.getElementById('anio').textContent = new Date().getFullYear();
 
+
 iniciarMenu();
 
 //Ver cursos
-
 async function mostrarCursos(){
   const mensaje = document.querySelector('.mensaje-cursos');
 

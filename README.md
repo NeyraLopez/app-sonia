@@ -40,3 +40,4 @@ docs/                 Plan, estructura, guías
 ## Versiones
 
 Ver [CHANGELOG.md](CHANGELOG.md).
+
