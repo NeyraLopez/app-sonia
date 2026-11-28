@@ -14,6 +14,26 @@ Plantilla para cada entrada:
 
 ---
 
+## 2026-11-19 · Diseño de la página de curso
+
+**Qué hice:**
+- Claude diseñó `curso.html` estilo Udemy: contenido a la izquierda y tarjeta de compra fija a la derecha; en celular, una barra fija abajo.
+- La registré en `vite.config.js` para que entre en el build.
+
+**Qué aprendí:**
+- `position:sticky` dentro de una rejilla necesita `align-self:start`, si no la tarjeta se estira y no se pega.
+- `grid-row:1/span 2` hace que un elemento ocupe dos filas de la rejilla.
+- `<details>` y `<summary>` crean un acordeón accesible sin JavaScript.
+- Si un selector necesita ganar, lo hago más específico en vez de usar `!important`.
+- Vite solo construye las páginas que están en `rollupOptions.input`.
+
+**Dudas o errores:**
+
+**Siguiente paso:**
+- `curso.js`: menú compartido y datos del curso desde Supabase.
+
+---
+
 ## 2026-11-19 · Mensajes cuando no hay cursos o falla la carga
 
 **Qué hice:**
