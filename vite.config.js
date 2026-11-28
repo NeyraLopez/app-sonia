@@ -10,6 +10,7 @@ export default defineConfig({
       // (curso.html, entrar.html, mis-cursos.html...).
       input: {
         inicio: 'index.html',
+        curso: 'curso.html',
       },
     },
   },

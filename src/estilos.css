@@ -102,11 +102,67 @@ nav .contenedor{display:flex;align-items:center;justify-content:space-between;he
 .curso-cuerpo{padding:var(--space-4) var(--space-6) var(--space-6);display:flex;flex-direction:column;flex:1}
 .curso-cuerpo h3{font-size:19px}
 .curso-cuerpo p{font-size:14px;line-height:1.55;color:var(--tinta-suave);flex:1}
+.mensaje-cursos{grid-column:1/-1;text-align:center;color:var(--tinta-suave);background:var(--salvia-100);border-radius:var(--radius-lg);padding:var(--space-6)}
 .meta{display:flex;gap:var(--space-2);font-size:13px;color:var(--tinta-suave);margin:var(--space-2) 0 var(--space-4)}
 .pie-curso{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);border-top:1px solid rgba(47,62,58,.08);padding-top:var(--space-4)}
 .pie-curso .boton{padding:10px 20px;font-size:14px}
 .precio{font-family:var(--font-titulos);font-size:22px;color:var(--salvia-700)}
 .insignia{display:inline-block;font-size:12px;font-weight:700;background:var(--salvia-100);color:var(--salvia-700);padding:4px 12px;border-radius:var(--radius-pill);margin-bottom:var(--space-2);align-self:flex-start}
+
+/* Página de curso: contenido a la izquierda, tarjeta de compra fija a la derecha */
+.curso-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:var(--space-12);padding-bottom:var(--space-20)}
+.curso-encabezado{grid-column:1;padding:var(--space-12) 0;background:var(--salvia-100);box-shadow:0 0 0 100vmax var(--salvia-100);clip-path:inset(0 -100vmax)} /* la sombra extiende la franja a todo el ancho */
+.curso-encabezado h1{font-size:clamp(32px,4.5vw,46px)}
+.volver{display:inline-block;font-size:14px;font-weight:600;color:var(--salvia-700);text-decoration:none;margin-bottom:var(--space-4)}
+.volver:hover{text-decoration:underline}
+.curso-resumen{font-size:18px;color:var(--tinta-suave);margin-top:var(--space-4);max-width:620px}
+.curso-autora{font-size:15px;margin-top:var(--space-4)}
+.curso-autora a{color:var(--salvia-700);font-weight:700}
+.curso-datos{display:flex;flex-wrap:wrap;gap:var(--space-2);list-style:none;margin-top:var(--space-4)}
+.curso-datos li{font-size:13px;font-weight:600;background:var(--blanco);color:var(--tinta-suave);padding:4px 12px;border-radius:var(--radius-pill)}
+
+.curso-compra{grid-column:2;grid-row:1/span 2;align-self:start;position:sticky;top:96px;margin-top:var(--space-12);background:var(--blanco);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--sombra)}
+.curso-compra img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.curso-compra-cuerpo{padding:var(--space-6)}
+.precio-grande{font-size:34px}
+.boton-ancho{display:block;text-align:center;margin-top:var(--space-4)}
+.nota{font-size:13px;color:var(--tinta-suave);margin-top:var(--space-2)}
+.subtitulo{font-family:var(--font-textos);font-size:15px;font-weight:700;margin:var(--space-6) 0 var(--space-2)}
+.lista-incluye{list-style:none;font-size:14px;color:var(--tinta-suave)}
+.lista-incluye li{padding:4px 0 4px 22px;position:relative}
+.lista-incluye li::before{content:"";position:absolute;left:4px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--terracota-400)}
+
+.curso-contenido{grid-column:1}
+.curso-contenido section{padding:0;margin-top:var(--space-12)}
+.curso-contenido h2{font-size:clamp(24px,3vw,30px)}
+.curso-contenido .caja-aprenderas{background:var(--blanco);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--sombra)}
+.lista-checks{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-2) var(--space-6)}
+.lista-checks li{padding-left:28px;position:relative;font-size:15px}
+.lista-checks li::before{content:"✓";position:absolute;left:0;color:var(--salvia-700);font-weight:700}
+.lista-puntos{padding-left:20px;color:var(--tinta-suave)}
+.lista-puntos li{margin-bottom:var(--space-2)}
+.lista-puntos li::marker{color:var(--terracota-400)}
+
+.temario-cabeza{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
+.temario-cabeza span{font-size:14px;color:var(--tinta-suave)}
+.temario{background:var(--blanco);border-radius:var(--radius-lg);box-shadow:var(--sombra);overflow:hidden}
+.temario details+details{border-top:1px solid rgba(47,62,58,.08)}
+.temario summary{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-6);cursor:pointer;font-weight:700;list-style:none}
+.temario summary::-webkit-details-marker{display:none}
+.temario summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--salvia-700);border-bottom:2px solid var(--salvia-700);transform:rotate(-45deg);transition:.2s;flex:0 0 auto}
+.temario details[open] summary::before{transform:rotate(45deg)}
+.temario summary span{flex:1}
+.temario summary small{font-size:13px;font-weight:600;color:var(--tinta-suave)}
+.temario summary:hover{background:var(--crema-50)}
+.temario summary:focus-visible,.volver:focus-visible,.curso-autora a:focus-visible{outline:3px solid var(--terracota-400);outline-offset:2px}
+.temario ol{padding:0 var(--space-6) var(--space-4) calc(var(--space-6) + 40px);font-size:15px;color:var(--tinta-suave)}
+.temario ol li{padding:4px 0}
+
+.autora{display:flex;gap:var(--space-6);align-items:flex-start}
+.autora img{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.autora p{color:var(--tinta-suave);margin-bottom:var(--space-4)}
+
+.barra-compra{display:none}
 
 /* Contacto */
 .contacto{background:var(--tinta);color:var(--blanco)}
@@ -135,4 +191,13 @@ footer{background:var(--tinta);color:#A9B5B0;font-size:14px;text-align:center;pa
   .menu a{display:block;padding:12px 16px;font-size:16px}
   .datos{gap:var(--space-6);flex-wrap:wrap}
   section{padding:var(--space-12) 0}
+  /* Curso: una columna; la tarjeta deja de ser fija y aparece la barra de abajo */
+  .curso-layout{grid-template-columns:minmax(0,1fr);padding-bottom:var(--space-12)}
+  .curso-encabezado{padding:var(--space-6) 0}
+  .curso-compra{grid-column:1;grid-row:auto;position:static;margin-top:var(--space-6)}
+  .lista-checks{grid-template-columns:1fr}
+  .autora{flex-direction:column}
+  .pagina-curso{padding-bottom:76px}
+  .barra-compra{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--blanco);padding:var(--space-2) var(--space-6);box-shadow:0 -4px 16px rgba(47,62,58,.12)}
+  .barra-compra .boton{padding:10px 20px;font-size:14px}
 }
