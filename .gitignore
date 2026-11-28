@@ -5,3 +5,4 @@ dist/
 supabase/.temp/
 .DS_Store
 Thumbs.db
+CLAUDE.md

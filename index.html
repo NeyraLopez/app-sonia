@@ -127,38 +127,22 @@
       <h2>Aprende a cuidar tu bienestar</h2>
       <p class="intro">Cursos prácticos a tu ritmo. La compra en línea llega pronto; mientras tanto, pide informes por WhatsApp.</p>
     </div>
-    <div class="cursos-rejilla">
-      <article class="curso">
-        <img src="https://picsum.photos/seed/curso-ansiedad/640/400" width="640" height="400" loading="lazy" alt="">
-        <div class="curso-cuerpo">
-          <span class="insignia">Más popular</span>
-          <h3>Manejo de la ansiedad</h3>
-          <p>Comprende tu ansiedad y aprende técnicas para recuperar la calma en el día a día.</p>
-          <div class="meta"><span>6 módulos</span><span>· 4 h de video</span></div>
-          <div class="pie-curso"><span class="precio">Próximamente</span><a class="boton boton-principal" href="https://wa.me/526871838961?text=Hola%2C%20quiero%20informes%20del%20curso%20%22Manejo%20de%20la%20ansiedad%22" target="_blank" rel="noopener">Pedir informes</a></div>
-        </div>
-      </article>
-      <article class="curso">
-        <img src="https://picsum.photos/seed/curso-autoestima/640/400" width="640" height="400" loading="lazy" alt="">
-        <div class="curso-cuerpo">
-          <span class="insignia">Nuevo</span>
-          <h3>Autoestima y amor propio</h3>
-          <p>Ejercicios para fortalecer tu valor personal y relacionarte desde la seguridad.</p>
-          <div class="meta"><span>5 módulos</span><span>· 3 h de video</span></div>
-          <div class="pie-curso"><span class="precio">Próximamente</span><a class="boton boton-principal" href="https://wa.me/526871838961?text=Hola%2C%20quiero%20informes%20del%20curso%20%22Autoestima%20y%20amor%20propio%22" target="_blank" rel="noopener">Pedir informes</a></div>
-        </div>
-      </article>
-      <article class="curso">
-        <img src="https://picsum.photos/seed/curso-emociones/640/400" width="640" height="400" loading="lazy" alt="">
-        <div class="curso-cuerpo">
-          <span class="insignia">Para padres</span>
-          <h3>Educación emocional en casa</h3>
-          <p>Herramientas para acompañar las emociones de tus hijos con empatía y límites sanos.</p>
-          <div class="meta"><span>4 módulos</span><span>· 2.5 h de video</span></div>
-          <div class="pie-curso"><span class="precio">Próximamente</span><a class="boton boton-principal" href="https://wa.me/526871838961?text=Hola%2C%20quiero%20informes%20del%20curso%20%22Educaci%C3%B3n%20emocional%20en%20casa%22" target="_blank" rel="noopener">Pedir informes</a></div>
-        </div>
-      </article>
+    <div class="cursos-rejilla" id="lista-cursos">
+      <p class="mensaje-cursos">Cargando cursos...</p>
     </div>
+
+    <template id="plantilla-curso">
+      <article class="curso">
+        <div class="curso-cuerpo">
+          <h3></h3>
+          <p></p>
+          <div class="pie-curso">
+            <span class="precio"></span>
+            <a class="boton boton-principal">Ver</a>
+          </div>
+        </div>
+      </article>
+    </template>
   </div>
 </section>
 

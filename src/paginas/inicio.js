@@ -1,3 +1,8 @@
+import { listarCursos } from "../servicios/cursos.js";
+
+//Formato de precio mexicano
+const formatoMexico = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+
 // Menú de celular: el botón abre y cierra la lista de enlaces.
 const nav = document.querySelector('nav');
 const boton = document.querySelector('.menu-boton');
@@ -26,3 +31,47 @@ document.addEventListener('keydown', (evento) => {
 });
 
 document.getElementById('anio').textContent = new Date().getFullYear();
+
+
+//Ver cursos
+
+async function mostrarCursos(){
+   const mensaje = document.querySelector('.mensaje-cursos');
+  
+  try{
+    const cursos = await listarCursos();
+
+    const contenedor = document.getElementById('lista-cursos');
+    const plantillaCurso = document.getElementById('plantilla-curso');
+
+    if(cursos.length === 0){
+      mensaje.textContent = 'Sin cursos disponibles';
+      return;
+    }
+
+    contenedor.replaceChildren();
+
+    cursos.forEach(curso =>{
+      const tarjeta = plantillaCurso.content.cloneNode(true);
+      const nombre = tarjeta.querySelector('h3');
+      const descripcion = tarjeta.querySelector('p');
+      const precio = tarjeta.querySelector('.precio');
+      const enlace = tarjeta.querySelector('.boton-principal');
+
+      nombre.textContent = curso.nombre;
+      descripcion.textContent = curso.descripcion;
+      precio.textContent = formatoMexico.format(curso.precio);
+      enlace.setAttribute('href', `curso.html?c=${encodeURIComponent(curso.slug)}`);
+
+      contenedor.appendChild(tarjeta);
+    });
+
+  }
+  catch(error){
+    console.error('No se pudieron cargar los cursos', error.message);
+    mensaje.textContent = 'No pudimos cargar los cursos. Intenta más tarde';
+  }
+
+}
+
+mostrarCursos();
